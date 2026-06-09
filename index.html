@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico AVA EOS Business</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --negro: #0a0a0a;
+  --blanco: #f5f3ef;
+  --dorado: #c9a96e;
+  --dorado-claro: #e8d5b0;
+  --gris: #3a3a3a;
+  --gris-claro: #8a8a8a;
+  --verde: #1a3a2a;
+  --rojo-suave: #3a1a1a;
+  --amarillo-suave: #2e2a10;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--negro);
+  color: var(--blanco);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+}
+
+/* PANTALLA INTRO */
+#pantalla-intro {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 32px;
+  background: radial-gradient(ellipse at center, rgba(26,58,42,0.35) 0%, transparent 65%);
+}
+
+.logo-txt {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  color: var(--dorado);
+  margin-bottom: 64px;
+}
+
+#pantalla-intro h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 6vw, 80px);
+  font-weight: 300;
+  line-height: 1.05;
+  max-width: 680px;
+  margin-bottom: 24px;
+}
+
+#pantalla-intro h1 em {
+  font-style: italic;
+  color: var(--dorado);
+}
+
+#pantalla-intro p {
+  font-size: 15px;
+  color: var(--gris-claro);
+  max-width: 460px;
+  line-height: 1.8;
+  margin-bottom: 48px;
+}
+
+.meta-info {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  margin-bottom: 56px;
+}
+
+.meta-item {
+  text-align: center;
+}
+
+.meta-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  color: var(--dorado);
+  line-height: 1;
+  display: block;
+}
+
+.meta-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gris-claro);
+  margin-top: 4px;
+}
+
+.btn-primario {
+  background: var(--dorado);
+  color: var(--negro);
+  border: none;
+  padding: 18px 48px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-primario:hover {
+  background: var(--dorado-claro);
+  transform: translateY(-2px);
+}
+
+/* CUESTIONARIO */
+#pantalla-quiz {
+  display: none;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  position: sticky;
+  top: 0;
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(10px);
+  z-index: 10;
+}
+
+.quiz-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--dorado);
+}
+
+.quiz-progreso-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.quiz-progreso-label {
+  font-size: 12px;
+  color: var(--gris-claro);
+  white-space: nowrap;
+}
+
+.barra-progreso {
+  width: 200px;
+  height: 2px;
+  background: rgba(255,255,255,0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.barra-fill {
+  height: 100%;
+  background: var(--dorado);
+  transition: width 0.5s ease;
+  width: 0%;
+}
+
+/* CATEGORÍA LABEL */
+.categoria-header {
+  padding: 48px 60px 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.categoria-icon {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(201,169,110,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.categoria-nombre {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--dorado);
+}
+
+/* PREGUNTA */
+.pregunta-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 60px;
+  max-width: 820px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.pregunta-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 80px;
+  font-weight: 700;
+  color: rgba(201,169,110,0.07);
+  line-height: 1;
+  margin-bottom: -20px;
+}
+
+.pregunta-txt {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 300;
+  line-height: 1.3;
+  margin-bottom: 40px;
+  max-width: 680px;
+}
+
+.opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 48px;
+}
+
+.opcion {
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 18px 24px;
+  cursor: pointer;
+  transition: all 0.25s;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: transparent;
+  color: var(--blanco);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.opcion:hover {
+  border-color: var(--dorado);
+  background: rgba(201,169,110,0.05);
+}
+
+.opcion.seleccionada {
+  border-color: var(--dorado);
+  background: rgba(201,169,110,0.1);
+}
+
+.opcion-letra {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  color: var(--dorado);
+  min-width: 20px;
+  line-height: 1.3;
+}
+
+.nav-botones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.btn-nav {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--blanco);
+  padding: 12px 28px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.btn-nav:hover {
+  border-color: var(--dorado);
+  color: var(--dorado);
+}
+
+.btn-nav:disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+}
+
+.btn-nav.btn-siguiente {
+  background: var(--dorado);
+  border-color: var(--dorado);
+  color: var(--negro);
+  font-weight: 500;
+}
+
+.btn-nav.btn-siguiente:hover {
+  background: var(--dorado-claro);
+}
+
+/* RESULTADO */
+#pantalla-resultado {
+  display: none;
+  min-height: 100vh;
+}
+
+.resultado-hero {
+  padding: 80px 60px 60px;
+  background: radial-gradient(ellipse at 30% 50%, rgba(26,58,42,0.4) 0%, transparent 60%);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.resultado-eyebrow {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--dorado);
+  margin-bottom: 24px;
+}
+
+.resultado-nivel {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(56px, 8vw, 100px);
+  font-weight: 300;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.resultado-nivel em {
+  font-style: italic;
+  color: var(--dorado);
+}
+
+.resultado-desc {
+  font-size: 15px;
+  color: var(--gris-claro);
+  max-width: 560px;
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+
+.score-display {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 0;
+}
+
+.score-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 72px;
+  font-weight: 300;
+  color: var(--dorado);
+  line-height: 1;
+}
+
+.score-barra-wrap {
+  flex: 1;
+  max-width: 300px;
+}
+
+.score-barra-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gris-claro);
+  margin-bottom: 8px;
+}
+
+.score-barra {
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  position: relative;
+}
+
+.score-barra-fill {
+  height: 100%;
+  background: var(--dorado);
+  transition: width 1.2s ease;
+}
+
+/* DIMENSIONES */
+.dimensiones-section {
+  padding: 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.dim-titulo {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--dorado);
+  margin-bottom: 32px;
+}
+
+.dimensiones-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.dimension-card {
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.dimension-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--dorado);
+  transition: width 1s ease;
+  width: 0;
+}
+
+.dimension-nombre {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gris-claro);
+  margin-bottom: 12px;
+}
+
+.dimension-score {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 300;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.dimension-score.alto { color: var(--dorado); }
+.dimension-score.medio { color: #e8c56e; }
+.dimension-score.bajo { color: #c97a6e; }
+
+.dimension-label {
+  font-size: 12px;
+  color: var(--gris-claro);
+}
+
+/* RECOMENDACIÓN */
+.recomendacion-section {
+  padding: 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.rec-titulo {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--dorado);
+  margin-bottom: 16px;
+}
+
+.rec-fase {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 300;
+  margin-bottom: 20px;
+  max-width: 620px;
+}
+
+.rec-desc {
+  font-size: 14px;
+  color: var(--gris-claro);
+  max-width: 580px;
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+.problemas-prioritarios {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.problema-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 20px;
+  border-left: 2px solid rgba(201,169,110,0.4);
+  background: rgba(201,169,110,0.04);
+}
+
+.problema-icono {
+  color: var(--dorado);
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+.problema-txt {
+  font-size: 13px;
+  color: var(--blanco);
+  line-height: 1.6;
+}
+
+/* CTA FINAL */
+.cta-section {
+  padding: 80px 60px;
+  text-align: center;
+  background: radial-gradient(ellipse at center, rgba(26,58,42,0.4) 0%, transparent 70%);
+}
+
+.cta-section h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  margin-bottom: 16px;
+}
+
+.cta-section p {
+  font-size: 14px;
+  color: var(--gris-claro);
+  max-width: 420px;
+  margin: 0 auto 40px;
+  line-height: 1.8;
+}
+
+.cta-grupo {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-wsp {
+  background: var(--dorado);
+  color: var(--negro);
+  border: none;
+  padding: 16px 36px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s;
+}
+
+.btn-wsp:hover { background: var(--dorado-claro); transform: translateY(-2px); }
+
+.btn-reiniciar {
+  background: transparent;
+  color: var(--gris-claro);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 16px 36px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-reiniciar:hover { border-color: var(--dorado); color: var(--dorado); }
+
+/* GUÍA ENTREVISTADOR */
+.guia-section {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 60px;
+  background: #080808;
+}
+
+.guia-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 40px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.guia-badge {
+  background: rgba(201,169,110,0.1);
+  border: 1px solid rgba(201,169,110,0.3);
+  color: var(--dorado);
+  padding: 4px 12px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.guia-titulo {
+  font-size: 14px;
+  color: var(--gris-claro);
+  flex: 1;
+}
+
+.guia-toggle {
+  color: var(--dorado);
+  font-size: 18px;
+  transition: transform 0.3s;
+}
+
+.guia-toggle.abierto { transform: rotate(180deg); }
+
+.guia-contenido {
+  display: none;
+}
+
+.guia-contenido.visible { display: block; }
+
+.guia-bloque {
+  margin-bottom: 40px;
+}
+
+.guia-bloque h4 {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--dorado);
+  margin-bottom: 16px;
+}
+
+.preguntas-profundidad {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pregunta-deep {
+  font-size: 14px;
+  color: var(--blanco);
+  padding: 14px 18px;
+  border-left: 1px solid rgba(201,169,110,0.2);
+  line-height: 1.6;
+}
+
+.pregunta-deep::before {
+  content: '» ';
+  color: var(--dorado);
+}
+
+/* ANIMACIONES */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up { animation: fadeUp 0.5s ease forwards; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .quiz-header { padding: 20px 24px; }
+  .barra-progreso { width: 100px; }
+  .pregunta-wrap { padding: 32px 24px; }
+  .categoria-header { padding: 32px 24px 0; }
+  .resultado-hero, .dimensiones-section, .recomendacion-section,
+  .cta-section, .guia-section { padding: 48px 24px; }
+  .dimensiones-grid { grid-template-columns: 1fr; }
+  .meta-info { gap: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ====== PANTALLA INTRO ====== -->
+<div id="pantalla-intro">
+  <p class="logo-txt">AVA Argentina · EOS Business</p>
+
+  <h1>¿En qué momento<br>está tu <em>empresa</em>?</h1>
+  <p>Este diagnóstico evalúa 5 dimensiones clave de tu negocio y determina exactamente qué necesitás para crecer de forma rentable y sostenida.</p>
+
+  <div class="meta-info">
+    <div class="meta-item">
+      <span class="meta-num">20</span>
+      <span class="meta-label">Preguntas</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-num">5'</span>
+      <span class="meta-label">Minutos</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-num">1</span>
+      <span class="meta-label">Resultado claro</span>
+    </div>
+  </div>
+
+  <button class="btn-primario" onclick="iniciarQuiz()">Comenzar diagnóstico →</button>
+</div>
+
+<!-- ====== PANTALLA QUIZ ====== -->
+<div id="pantalla-quiz">
+  <div class="quiz-header">
+    <span class="quiz-logo">AVA · Diagnóstico</span>
+    <div class="quiz-progreso-wrap">
+      <span class="quiz-progreso-label" id="label-progreso">Pregunta 1 de 20</span>
+      <div class="barra-progreso">
+        <div class="barra-fill" id="barra-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="categoria-header">
+    <div class="categoria-icon" id="cat-icon">📋</div>
+    <span class="categoria-nombre" id="cat-nombre">Dimensión</span>
+  </div>
+
+  <div class="pregunta-wrap">
+    <div class="pregunta-num" id="pregunta-num">01</div>
+    <div class="pregunta-txt" id="pregunta-txt"></div>
+    <div class="opciones" id="opciones-wrap"></div>
+    <div class="nav-botones">
+      <button class="btn-nav" id="btn-anterior" onclick="anterior()">← Anterior</button>
+      <button class="btn-nav btn-siguiente" id="btn-siguiente" onclick="siguiente()">Siguiente →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PANTALLA RESULTADO ====== -->
+<div id="pantalla-resultado">
+
+  <div class="resultado-hero">
+    <p class="resultado-eyebrow">AVA EOS Business · Diagnóstico completado</p>
+    <div class="resultado-nivel" id="resultado-nivel">Cargando...</div>
+    <p class="resultado-desc" id="resultado-desc"></p>
+    <div class="score-display">
+      <div class="score-num" id="score-num">0</div>
+      <div class="score-barra-wrap">
+        <p class="score-barra-label">Madurez empresarial</p>
+        <div class="score-barra">
+          <div class="score-barra-fill" id="score-barra-fill" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dimensiones-section">
+    <p class="dim-titulo">Resultados por dimensión</p>
+    <div class="dimensiones-grid" id="dimensiones-grid"></div>
+  </div>
+
+  <div class="recomendacion-section">
+    <p class="rec-titulo">Recomendación AVA</p>
+    <div class="rec-fase" id="rec-fase"></div>
+    <p class="rec-desc" id="rec-desc"></p>
+    <div class="problemas-prioritarios" id="problemas-lista"></div>
+  </div>
+
+  <div class="cta-section">
+    <h3>El primer paso<br>es sin cargo.</h3>
+    <p>Con este diagnóstico ya tenemos el mapa. Hablemos 30 minutos y armamos tu plan de acción.</p>
+    <div class="cta-grupo">
+      <a href="http://wa.me/5491134542026" class="btn-wsp" target="_blank">Solicitar reunión →</a>
+      <button class="btn-reiniciar" onclick="reiniciar()">Volver a empezar</button>
+    </div>
+  </div>
+
+  <div class="guia-section">
+    <div class="guia-header" onclick="toggleGuia()">
+      <span class="guia-badge">Solo para AVA</span>
+      <span class="guia-titulo">Guía de profundización para la reunión presencial</span>
+      <span class="guia-toggle" id="guia-toggle">▼</span>
+    </div>
+    <div class="guia-contenido" id="guia-contenido">
+
+      <div class="guia-bloque">
+        <h4>📋 Operaciones y Procesos</h4>
+        <div class="preguntas-profundidad">
+          <div class="pregunta-deep">¿Podés irte de vacaciones 2 semanas y el negocio sigue funcionando?</div>
+          <div class="pregunta-deep">¿Qué pasaría si mañana se va tu empleado más importante?</div>
+          <div class="pregunta-deep">¿Tenés documentado cómo se hace cada tarea clave del negocio?</div>
+          <div class="pregunta-deep">¿Cuánto tiempo por semana dedicás a "apagar incendios" en lugar de trabajar en el negocio?</div>
+        </div>
+      </div>
+
+      <div class="guia-bloque">
+        <h4>💰 Rentabilidad y Finanzas</h4>
+        <div class="preguntas-profundidad">
+          <div class="pregunta-deep">¿Sabés cuál es tu margen neto real por producto o servicio?</div>
+          <div class="pregunta-deep">¿Tenés separadas las finanzas del negocio de las personales?</div>
+          <div class="pregunta-deep">¿Cuándo fue la última vez que subiste precios y en base a qué lo decidiste?</div>
+          <div class="pregunta-deep">¿Qué porcentaje de tu facturación se convierte en ganancia real?</div>
+        </div>
+      </div>
+
+      <div class="guia-bloque">
+        <h4>🎯 Clientes y Ventas</h4>
+        <div class="preguntas-profundidad">
+          <div class="pregunta-deep">¿Podrías describir en detalle a tu cliente ideal: quién es, qué le duele, por qué te elige?</div>
+          <div class="pregunta-deep">¿Cuántos clientes nuevos captás por mes y cómo los conseguís?</div>
+          <div class="pregunta-deep">¿Qué porcentaje de tus clientes vuelven a comprarte?</div>
+          <div class="pregunta-deep">¿Tenés algún proceso de seguimiento post-venta?</div>
+        </div>
+      </div>
+
+      <div class="guia-bloque">
+        <h4>👥 Equipo y Liderazgo</h4>
+        <div class="preguntas-profundidad">
+          <div class="pregunta-deep">¿Tu equipo sabe exactamente qué se espera de ellos cada día?</div>
+          <div class="pregunta-deep">¿Cómo medís el desempeño de cada persona?</div>
+          <div class="pregunta-deep">¿Cuánto tiempo dedicás a liderar vs. a ejecutar tareas operativas?</div>
+          <div class="pregunta-deep">¿Qué haría tu equipo si llegara un cliente mientras vos no estás?</div>
+        </div>
+      </div>
+
+      <div class="guia-bloque">
+        <h4>📈 Estrategia y Crecimiento</h4>
+        <div class="preguntas-profundidad">
+          <div class="pregunta-deep">¿Dónde querés estar con tu empresa en 3 años? ¿Lo tenés escrito?</div>
+          <div class="pregunta-deep">¿Cuál es tu mayor diferencial respecto a la competencia, según tus clientes?</div>
+          <div class="pregunta-deep">¿Qué te impide crecer hoy: falta de clientes, tiempo, dinero o equipo?</div>
+          <div class="pregunta-deep">¿Qué cambió en tu mercado en el último año y cómo lo estás respondiendo?</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ===== BANCO DE PREGUNTAS =====
+const preguntas = [
+  // DIMENSIÓN 1: OPERACIONES Y PROCESOS
+  {
+    cat: "Operaciones y Procesos", icon: "📋", id: "op",
+    txt: "¿Qué tan documentados están los procesos clave de tu empresa?",
+    ops: [
+      { txt: "No hay nada documentado. Todo está en mi cabeza o en la de mis empleados.", pts: 1 },
+      { txt: "Hay algunas indicaciones verbales pero nada formal ni escrito.", pts: 2 },
+      { txt: "Tenemos documentos básicos pero no están actualizados ni se usan en el día a día.", pts: 3 },
+      { txt: "Los procesos principales están documentados, actualizados y el equipo los sigue.", pts: 4 }
+    ]
+  },
+  {
+    cat: "Operaciones y Procesos", icon: "📋", id: "op",
+    txt: "¿Puede tu negocio funcionar bien si vos no estás presente durante una semana?",
+    ops: [
+      { txt: "No. Si no estoy yo, todo se paraliza o se comete errores graves.", pts: 1 },
+      { txt: "Funciona con dificultad. Me llaman constantemente para tomar decisiones.", pts: 2 },
+      { txt: "Funciona en lo básico pero hay decisiones que solo yo puedo tomar.", pts: 3 },
+      { txt: "Sí. El equipo sabe qué hacer y el negocio opera sin depender de mí.", pts: 4 }
+    ]
+  },
+  {
+    cat: "Operaciones y Procesos", icon: "📋", id: "op",
+    txt: "¿Cómo medís el desempeño operativo de tu empresa hoy?",
+    ops: [
+      { txt: "No lo mido. Sé cómo va por intuición o por cómo me siento al final del día.", pts: 1 },
+      { txt: "Miro las ventas o la caja, pero no tengo indicadores formales.", pts: 2 },
+      { txt: "Tengo algunos KPIs pero no los reviso con regularidad ni tomo decisiones con ellos.", pts: 3 },
+      { txt: "Tengo un tablero de indicadores que reviso periódicamente para tomar decisiones.", pts: 4 }
+    ]
+  },
+  {
+    cat: "Operaciones y Procesos", icon: "📋", id: "op",
+    txt: "¿Cuánto tiempo de tu semana dedicás a resolver problemas operativos urgentes ('apagar incendios')?",
+    ops: [
+      { txt: "Más del 70%. Casi todo mi tiempo es resolver urgencias del día a día.", pts: 1 },
+      { txt: "Entre el 40% y 70%. Es la parte más grande de mi semana.", pts: 2 },
+      { txt: "Menos del 40%. Tengo algo de tiempo para pensar estratégicamente.", pts: 3 },
+      { txt: "Menos del 20%. Mi equipo resuelve la mayoría sin mi intervención.", pts: 4 }
+    ]
+  },
+
+  // DIMENSIÓN 2: RENTABILIDAD Y FINANZAS
+  {
+    cat: "Rentabilidad y Finanzas", icon: "💰", id: "fin",
+    txt: "¿Sabés con precisión cuál es tu margen de ganancia real por producto o servicio?",
+    ops: [
+      { txt: "No. Sé más o menos cuánto vendo pero no tengo claro cuánto gano en realidad.", pts: 1 },
+      { txt: "Lo estimo, pero no tengo un cálculo formal que contemple todos los costos.", pts: 2 },
+      { txt: "Calculo el margen de los principales productos pero no de todo el portafolio.", pts: 3 },
+      { txt: "Sí. Tengo el margen neto por producto calculado y lo reviso regularmente.", pts: 4 }
+    ]
+  },
+  {
+    cat: "Rentabilidad y Finanzas", icon: "💰", id: "fin",
+    txt: "¿Cómo describís la situación financiera actual de tu empresa?",
+    ops: [
+      { txt: "Estamos en dificultades. Los ingresos apenas cubren los gastos o hay desfasajes de caja.", pts: 1 },
+      { txt: "Sobrevivimos. Pagamos todo pero no queda mucho margen ni para emergencias.", pts: 2 },
+      { txt: "Estable. Tenemos rentabilidad pero no crece y no estamos reinvirtiendo estratégicamente.", pts: 3 },
+      { txt: "Saludable. Tenemos flujo positivo, reinvertimos y tenemos reservas.", pts: 4 }
+    ]
+  },
+  {
+    cat: "Rentabilidad y Finanzas", icon: "💰", id: "fin",
+    txt: "¿Las finanzas del negocio están separadas de tus finanzas personales?",
+    ops: [
+      { txt: "No. Todo va a la misma cuenta y mezclo gastos personales con los del negocio.", pts: 1 },
+      { txt: "Parcialmente. Intento separar pero no siempre es posible.", pts: 2 },
+      { txt: "Sí, tengo cuentas separadas pero no tengo un sistema formal de retiro de sueldo.", pts: 3 },
+      { txt: "Sí. Tengo estructura formal: empresa separada, sueldo definido y cuentas independientes.", pts: 4 }
+    ]
+  },
+  {
+    cat: "Rentabilidad y Finanzas", icon: "💰", id: "fin",
+    txt: "¿Cuándo y cómo tomás decisiones de precios?",
+    ops: [
+      { txt: "Los fijé al inicio y no los cambié, o los bajo cuando no vendo.", pts: 1 },
+      { txt: "Los ajusto cuando sube el dólar o los costos, sin mucho análisis.", pts: 2 },
+      { txt: "Los reviso periódicamente comparando con la competencia.", pts: 3 },
+      { txt: "Los fijo en base a mi estructura de costos, margen objetivo y valor percibido por el cliente.", pts: 4 }
+    ]
+  },
+
+  // DIMENSIÓN 3: CLIENTES Y VENTAS
+  {
+    cat: "Clientes y Ventas", icon: "🎯", id: "ventas",
+    txt: "¿Podés describir con detalle quién es tu cliente ideal?",
+    ops: [
+      { txt: "No tengo definido un perfil. Le vendo a cualquiera que quiera comprar.", pts: 1 },
+      { txt: "Tengo una idea general pero no lo tengo claro ni documentado.", pts: 2 },
+      { txt: "Conozco bien a mis mejores clientes pero no aplico ese criterio para captación.", pts: 3 },
+      { txt: "Sí. Tengo el perfil definido: demografía, comportamiento, dolores y motivaciones de compra.", pts: 4 }
+    ]
+  },
+  {
+    cat: "Clientes y Ventas", icon: "🎯", id: "ventas",
+    txt: "¿Cómo conseguís clientes nuevos hoy?",
+    ops: [
+      { txt: "Por boca en boca o cuando alguien me llama. No tengo ningún sistema activo.", pts: 1 },
+      { txt: "Hago algunas acciones esporádicas en redes o salgo a buscarlos, sin método.", pts: 2 },
+      { txt: "Tengo algunas acciones de marketing pero no son consistentes ni medibles.", pts: 3 },
+      { txt: "Tengo un sistema de captación definido con canales, mensajes y seguimiento.", pts: 4 }
+    ]
+  },
+  {
+    cat: "Clientes y Ventas", icon: "🎯", id: "ventas",
+    txt: "¿Qué porcentaje de tus clientes actuales vuelve a comprarte?",
+    ops: [
+      { txt: "Muy pocos. Casi siempre son clientes nuevos los que generan ingresos.", pts: 1 },
+      { txt: "Algunos vuelven pero no lo mido ni trabajo activamente en eso.", pts: 2 },
+      { txt: "Tengo clientes que repiten pero no tengo un programa de fidelización.", pts: 3 },
+      { txt: "La mayoría vuelve. Tengo procesos activos de retención y seguimiento post-venta.", pts: 4 }
+    ]
+  },
+  {
+    cat: "Clientes y Ventas", icon: "🎯", id: "ventas",
+    txt: "¿Tenés una propuesta de valor clara y diferenciada respecto a tu competencia?",
+    ops: [
+      { txt: "No. Ofrezco lo mismo que los demás, quizás más barato.", pts: 1 },
+      { txt: "Creo que somos mejores pero no sé explicar exactamente por qué ni cómo comunicarlo.", pts: 2 },
+      { txt: "Tenemos diferencial claro internamente pero no lo comunicamos bien al mercado.", pts: 3 },
+      { txt: "Sí. Nuestra propuesta de valor está definida, es diferenciada y la comunicamos con consistencia.", pts: 4 }
+    ]
+  },
+  {
+    cat: "Clientes y Ventas", icon: "🎯", id: "ventas",
+    txt: "¿Cómo es el proceso de venta en tu empresa hoy?",
+    ops: [
+      { txt: "No hay proceso. Cada venta es diferente y depende de quién atiende.", pts: 1 },
+      { txt: "Hay una forma habitual de vender pero no está documentada ni entrenada.", pts: 2 },
+      { txt: "Tenemos pasos definidos pero no todos los siguen o no siempre se mide el resultado.", pts: 3 },
+      { txt: "Tenemos un proceso de ventas documentado, medido y que el equipo sigue consistentemente.", pts: 4 }
+    ]
+  },
+
+  // DIMENSIÓN 4: EQUIPO Y LIDERAZGO
+  {
+    cat: "Equipo y Liderazgo", icon: "👥", id: "lider",
+    txt: "¿Tu equipo tiene claro qué se espera de cada uno en el día a día?",
+    ops: [
+      { txt: "No. Cada uno hace lo que puede o lo que yo pido en el momento.", pts: 1 },
+      { txt: "Tienen una idea general pero no hay roles ni responsabilidades formales.", pts: 2 },
+      { txt: "Hay responsabilidades definidas pero no están escritas ni se revisan.", pts: 3 },
+      { txt: "Sí. Cada rol tiene funciones claras, expectativas definidas y métricas de desempeño.", pts: 4 }
+    ]
+  },
+  {
+    cat: "Equipo y Liderazgo", icon: "👥", id: "lider",
+    txt: "¿Cómo describís tu estilo de liderazgo actual?",
+    ops: [
+      { txt: "Resuelvo yo todo. Soy el cuello de botella de casi todas las decisiones.", pts: 1 },
+      { txt: "Delego algunas cosas pero termino revisando o rehaciendo casi todo.", pts: 2 },
+      { txt: "Delego bastante pero hay áreas donde todavía dependo de mí mismo.", pts: 3 },
+      { txt: "Lidero desde la estrategia. Mi equipo opera de forma autónoma en lo operativo.", pts: 4 }
+    ]
+  },
+  {
+    cat: "Equipo y Liderazgo", icon: "👥", id: "lider",
+    txt: "¿Tenés las personas correctas en los puestos correctos?",
+    ops: [
+      { txt: "No. Hay personas que no dan el nivel pero no sé cómo manejarlo o no me animo.", pts: 1 },
+      { txt: "Algunos sí y otros no. El equipo es irregular y eso genera tensión.", pts: 2 },
+      { txt: "En general sí, aunque hay roles que necesitan refuerzo o que no están cubiertos bien.", pts: 3 },
+      { txt: "Sí. Tengo el equipo correcto, en los roles correctos, con las expectativas claras.", pts: 4 }
+    ]
+  },
+
+  // DIMENSIÓN 5: ESTRATEGIA Y CRECIMIENTO
+  {
+    cat: "Estrategia y Crecimiento", icon: "📈", id: "estrat",
+    txt: "¿Tenés un plan de negocio o estrategia escrita para los próximos 12 meses?",
+    ops: [
+      { txt: "No. Voy respondiendo a lo que pasa y tomando decisiones sobre la marcha.", pts: 1 },
+      { txt: "Tengo algunos objetivos en mente pero no están escritos ni tienen plan de acción.", pts: 2 },
+      { txt: "Tengo objetivos escritos pero sin plan detallado ni seguimiento regular.", pts: 3 },
+      { txt: "Sí. Tengo plan escrito con objetivos, acciones, responsables y revisiones periódicas.", pts: 4 }
+    ]
+  },
+  {
+    cat: "Estrategia y Crecimiento", icon: "📈", id: "estrat",
+    txt: "¿Cómo está respondiendo tu empresa a los cambios del mercado (regulación, competencia, economía)?",
+    ops: [
+      { txt: "Reactivamente. Nos enteramos tarde y respondemos cuando ya hay un problema.", pts: 1 },
+      { txt: "Seguimos lo que hace la competencia o lo que nos piden los clientes, sin anticiparnos.", pts: 2 },
+      { txt: "Estamos atentos pero no tenemos un proceso formal de análisis de mercado.", pts: 3 },
+      { txt: "Tenemos proceso de monitoreo activo y tomamos decisiones estratégicas con anticipación.", pts: 4 }
+    ]
+  },
+  {
+    cat: "Estrategia y Crecimiento", icon: "📈", id: "estrat",
+    txt: "¿Qué tan preparada está tu empresa para escalar (duplicar ventas sin duplicar problemas)?",
+    ops: [
+      { txt: "Nada preparada. Si crecemos ahora, colapsamos. No tenemos estructura para más volumen.", pts: 1 },
+      { txt: "Poco preparada. Podríamos crecer un poco pero rápidamente llegamos al límite.", pts: 2 },
+      { txt: "Medianamente preparada. Tenemos algo de base pero habría que reforzar varias áreas.", pts: 3 },
+      { txt: "Preparada. Tenemos procesos, equipo y sistemas que soportarían un crecimiento importante.", pts: 4 }
+    ]
+  }
+];
+
+// ===== ESTADO =====
+let actual = 0;
+let respuestas = new Array(preguntas.length).fill(null);
+
+// ===== FUNCIONES =====
+function iniciarQuiz() {
+  document.getElementById('pantalla-intro').style.display = 'none';
+  document.getElementById('pantalla-quiz').style.display = 'flex';
+  renderPregunta();
+}
+
+function renderPregunta() {
+  const p = preguntas[actual];
+  const letras = ['A', 'B', 'C', 'D'];
+
+  document.getElementById('cat-icon').textContent = p.icon;
+  document.getElementById('cat-nombre').textContent = p.cat;
+  document.getElementById('pregunta-num').textContent = String(actual + 1).padStart(2, '0');
+  document.getElementById('pregunta-txt').textContent = p.txt;
+  document.getElementById('label-progreso').textContent = `Pregunta ${actual + 1} de ${preguntas.length}`;
+  document.getElementById('barra-fill').style.width = `${((actual + 1) / preguntas.length) * 100}%`;
+
+  const wrap = document.getElementById('opciones-wrap');
+  wrap.innerHTML = '';
+  p.ops.forEach((op, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opcion' + (respuestas[actual] === i ? ' seleccionada' : '');
+    btn.innerHTML = `<span class="opcion-letra">${letras[i]}</span><span>${op.txt}</span>`;
+    btn.onclick = () => seleccionar(i);
+    wrap.appendChild(btn);
+  });
+
+  document.getElementById('btn-anterior').disabled = actual === 0;
+  document.getElementById('btn-siguiente').textContent = actual === preguntas.length - 1 ? 'Ver resultado →' : 'Siguiente →';
+}
+
+function seleccionar(i) {
+  respuestas[actual] = i;
+  document.querySelectorAll('.opcion').forEach((el, idx) => {
+    el.classList.toggle('seleccionada', idx === i);
+  });
+}
+
+function siguiente() {
+  if (respuestas[actual] === null) {
+    alert('Por favor seleccioná una opción antes de continuar.');
+    return;
+  }
+  if (actual < preguntas.length - 1) {
+    actual++;
+    renderPregunta();
+  } else {
+    mostrarResultado();
+  }
+}
+
+function anterior() {
+  if (actual > 0) { actual--; renderPregunta(); }
+}
+
+function calcularScores() {
+  const dims = { op: [], fin: [], ventas: [], lider: [], estrat: [] };
+  preguntas.forEach((p, i) => {
+    const r = respuestas[i];
+    if (r !== null) dims[p.id].push(p.ops[r].pts);
+  });
+
+  const calcDim = arr => arr.length ? Math.round((arr.reduce((a,b) => a+b,0) / (arr.length * 4)) * 100) : 0;
+
+  return {
+    op: calcDim(dims.op),
+    fin: calcDim(dims.fin),
+    ventas: calcDim(dims.ventas),
+    lider: calcDim(dims.lider),
+    estrat: calcDim(dims.estrat),
+    total: Math.round(Object.values(dims).flat().reduce((a,b)=>a+b,0) / (preguntas.length * 4) * 100)
+  };
+}
+
+function mostrarResultado() {
+  document.getElementById('pantalla-quiz').style.display = 'none';
+  document.getElementById('pantalla-resultado').style.display = 'block';
+
+  const s = calcularScores();
+
+  // Nivel
+  let nivel, desc, fase, recDesc;
+  if (s.total <= 35) {
+    nivel = 'Empresa en <em>Crisis Operativa</em>';
+    desc = 'Tu empresa depende casi completamente de vos, no tiene procesos claros, y la rentabilidad es inestable. El problema no es la industria ni el mercado: es la falta de estructura. Antes de crecer, hay que ordenar.';
+    fase = 'Entrás por Fase 1 — Orden Regulatorio y Operativo';
+    recDesc = 'El foco inmediato es sacar la empresa de tu cabeza y ponerla en papel. SOPs, KPIs, funciones por puesto y un roadmap de 90 días. Sin esto, cualquier acción de crecimiento amplifica el caos.';
+  } else if (s.total <= 60) {
+    nivel = 'Empresa en <em>Transición</em>';
+    desc = 'Tenés la operación básica funcionando pero hay dependencia alta del dueño, procesos incompletos y una estrategia comercial que no está generando el crecimiento que esperás. Estás en el punto de inflexión.';
+    fase = 'Entrás por Fase 1+2 — Orden y Motor Comercial';
+    recDesc = 'Necesitás terminar de ordenar la operación y simultáneamente construir el sistema de ventas. Definir cliente ideal, propuesta de valor y captación activa. El orden sin ventas no es suficiente.';
+  } else if (s.total <= 80) {
+    nivel = 'Empresa con <em>Base Sólida</em>';
+    desc = 'Tenés buena base operativa y comercial, pero el crecimiento está limitado por la capacidad de escalar el equipo y la estrategia. Es el momento de pasar de "negocio que funciona" a "empresa que crece sola".';
+    fase = 'Entrás por Fase 2+3 — Comercial y Escalabilidad';
+    recDesc = 'El foco es potenciar el motor comercial y construir la estructura de equipo que permita escalar sin que todo dependa de vos. Liderazgo, cultura, plan de 90 días con hitos medibles.';
+  } else {
+    nivel = 'Empresa <em>Lista para Escalar</em>';
+    desc = 'Tu empresa tiene estructura, procesos y estrategia. El siguiente nivel es la expansión: nuevos mercados, nuevos canales, o un salto de facturación importante con la misma base. Necesitás acompañamiento estratégico, no operativo.';
+    fase = 'Programa Continuo — Acompañamiento Estratégico';
+    recDesc = 'Tenés la base. Lo que sigue es definir la visión de largo plazo, ejecutar con velocidad y tener un aliado externo que te ayude a pensar y decidir con criterio técnico y visión de negocio.';
+  }
+
+  document.getElementById('resultado-nivel').innerHTML = nivel;
+  document.getElementById('resultado-desc').textContent = desc;
+  document.getElementById('score-num').textContent = s.total + '%';
+  document.getElementById('rec-fase').textContent = fase;
+  document.getElementById('rec-desc').textContent = recDesc;
+
+  setTimeout(() => {
+    document.getElementById('score-barra-fill').style.width = s.total + '%';
+  }, 300);
+
+  // Dimensiones
+  const dimsData = [
+    { nombre: 'Operaciones y Procesos', val: s.op },
+    { nombre: 'Rentabilidad y Finanzas', val: s.fin },
+    { nombre: 'Clientes y Ventas', val: s.ventas },
+    { nombre: 'Equipo y Liderazgo', val: s.lider },
+    { nombre: 'Estrategia y Crecimiento', val: s.estrat }
+  ];
+
+  const grid = document.getElementById('dimensiones-grid');
+  grid.innerHTML = '';
+  dimsData.forEach(d => {
+    const nivel = d.val >= 75 ? 'alto' : d.val >= 45 ? 'medio' : 'bajo';
+    const label = d.val >= 75 ? 'Fortaleza' : d.val >= 45 ? 'En desarrollo' : 'Área crítica';
+    const card = document.createElement('div');
+    card.className = 'dimension-card';
+    card.innerHTML = `
+      <p class="dimension-nombre">${d.nombre}</p>
+      <div class="dimension-score ${nivel}">${d.val}%</div>
+      <p class="dimension-label">${label}</p>
+    `;
+    card.style.setProperty('--target-w', d.val + '%');
+    grid.appendChild(card);
+    setTimeout(() => { card.style.setProperty('--w', d.val + '%'); card.querySelector('::before'); }, 400);
+  });
+
+  // Problemas prioritarios (áreas con score < 50)
+  const criticas = dimsData.filter(d => d.val < 50).sort((a,b) => a.val - b.val);
+  const lista = document.getElementById('problemas-lista');
+  lista.innerHTML = '';
+
+  if (criticas.length === 0) {
+    lista.innerHTML = '<div class="problema-item"><span class="problema-icono">✓</span><span class="problema-txt">No hay áreas críticas detectadas. El foco es la aceleración y la escala.</span></div>';
+  } else {
+    const mensajes = {
+      'Operaciones y Procesos': 'La empresa depende de personas clave y no tiene procesos estandarizados. Cada error o ausencia genera inestabilidad.',
+      'Rentabilidad y Finanzas': 'No hay claridad sobre los márgenes reales. Se trabaja mucho sin certeza de cuánto queda al final.',
+      'Clientes y Ventas': 'El crecimiento de clientes es reactivo. No hay sistema activo de captación ni propuesta diferenciada.',
+      'Equipo y Liderazgo': 'El dueño sigue siendo el cuello de botella. El equipo no opera con autonomía suficiente.',
+      'Estrategia y Crecimiento': 'No hay visión de largo plazo documentada. Las decisiones son del día a día sin dirección estratégica.'
+    };
+    criticas.slice(0, 3).forEach(d => {
+      const el = document.createElement('div');
+      el.className = 'problema-item';
+      el.innerHTML = `<span class="problema-icono">⚠</span><span class="problema-txt"><strong>${d.nombre} (${d.val}%):</strong> ${mensajes[d.nombre]}</span>`;
+      lista.appendChild(el);
+    });
+  }
+
+  window.scrollTo(0, 0);
+}
+
+function toggleGuia() {
+  const c = document.getElementById('guia-contenido');
+  const t = document.getElementById('guia-toggle');
+  c.classList.toggle('visible');
+  t.classList.toggle('abierto');
+}
+
+function reiniciar() {
+  actual = 0;
+  respuestas = new Array(preguntas.length).fill(null);
+  document.getElementById('pantalla-resultado').style.display = 'none';
+  document.getElementById('pantalla-intro').style.display = 'flex';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
